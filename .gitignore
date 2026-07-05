@@ -29,8 +29,13 @@ Data_ready_train_plus_data2/
 cleaned_dataset/
 
 # Training outputs and model weights
-runs/
+runs/**
+!runs/
+!runs/detect/
+!runs/detect/proctor_plus_data2_960/
+!runs/detect/proctor_plus_data2_960/weights/
 *.pt
+!runs/detect/proctor_plus_data2_960/weights/best.pt
 *.pth
 *.onnx
 *.engine
