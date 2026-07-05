@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera Proctor Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Camera proctoring</p>
+          <h1>Giam sat thi qua camera thoi gian thuc</h1>
+          <p class="subcopy">
+            Nhan bat dau thi de Python backend mo webcam, chay MediaPipe + YOLO, chup anh bang chung va tam dung
+            bai thi khi vuot qua 3 lan canh bao.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="clock" id="clock">--:--:--</div>
+          <button class="btn primary" type="button" id="startExamBtn">Bat dau thi</button>
+          <button class="btn" type="button" id="endExamBtn" disabled>Ket thuc</button>
+        </div>
+      </section>
+
+      <section class="status-grid" aria-label="Trang thai thi">
+        <article class="status-card">
+          <span>Trang thai</span>
+          <strong id="examState">Chua bat dau</strong>
+          <small id="examStateNote">Nhan Bat dau thi de cap quyen camera.</small>
+        </article>
+        <article class="status-card warning">
+          <span>Canh bao</span>
+          <strong><span id="warningCount">0</span>/3</strong>
+          <small>Lan thu 4 se tam dung bai thi.</small>
+        </article>
+        <article class="status-card">
+          <span>Thoi gian thi</span>
+          <strong id="examTimer">00:00</strong>
+          <small>Dem tu luc bat dau.</small>
+        </article>
+        <article class="status-card">
+          <span>Bang chung</span>
+          <strong id="evidenceCount">0</strong>
+          <small>Anh chup tu camera khi co canh bao.</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <article class="camera-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Camera live</h2>
+              <p id="cameraHint">Camera se hien sau khi backend bat dau xu ly.</p>
+            </div>
+            <span class="state-pill idle" id="cameraState">Idle</span>
+          </div>
+
+          <div class="video-shell" id="videoShell">
+            <img id="cameraStream" alt="Luon camera realtime da xu ly AI" />
+            <div class="video-placeholder" id="videoPlaceholder">
+              <strong>San sang kiem tra camera</strong>
+              <span>Backend se ve trang thai quay trai/phai/cui xuong va box thiet bi cam tren khung hinh.</span>
+            </div>
+            <div class="pause-overlay" id="pauseOverlay" hidden>
+              <strong>Bai thi da tam dung</strong>
+              <span>So canh bao da vuot qua nguong cho phep.</span>
+            </div>
+          </div>
+
+          <div class="camera-readings">
+            <div>
+              <span>Head pose</span>
+              <strong id="headPoseValue">--</strong>
+            </div>
+            <div>
+              <span>AI backend</span>
+              <strong id="backendValue">--</strong>
+            </div>
+            <div>
+              <span>Cap nhat</span>
+              <strong id="lastScanValue">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <aside class="rules-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Quy tac canh bao</h2>
+              <p>Chi su dung tin hieu tu camera.</p>
+            </div>
+          </div>
+          <div class="rule-list">
+            <div class="rule-item">
+              <strong>Camera bi mat hoac bi che</strong>
+              <span>Khong doc duoc frame hoac frame qua toi trong nhieu lan quet.</span>
+            </div>
+            <div class="rule-item">
+              <strong>Khung hinh qua toi/sang</strong>
+              <span>Do sang trung binh vuot nguong an toan.</span>
+            </div>
+            <div class="rule-item">
+              <strong>Camera dung hinh</strong>
+              <span>Nhieu lan quet lien tiep gan nhu khong co thay doi.</span>
+            </div>
+            <div class="rule-item">
+              <strong>Chuyen dong bat thuong</strong>
+              <span>Frame thay doi dot ngot, co the do roi vi tri hoac che camera.</span>
+            </div>
+          </div>
+          <button class="btn danger" type="button" id="manualPauseBtn" disabled>Tam dung thu cong</button>
+        </aside>
+      </section>
+
+      <section class="report-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Bao cao canh bao</h2>
+            <p>Moi canh bao se co thoi gian, ly do va anh bang chung.</p>
+          </div>
+          <button class="btn" type="button" id="exportReportBtn" disabled>Xuat CSV</button>
+        </div>
+        <div class="report-list" id="reportList">
+          <div class="empty-state">Chua co canh bao nao.</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

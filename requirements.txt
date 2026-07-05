@@ -1,0 +1,11 @@
+ultralytics
+numpy<2
+pillow
+matplotlib
+opencv-python==4.11.0.86
+opencv-contrib-python==4.11.0.86
+pandas
+pyyaml
+seaborn
+tqdm
+mediapipe==0.10.21

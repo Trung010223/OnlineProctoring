@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera Dataset Capture</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dataset capture</p>
+          <h1>Thu thap du lieu webcam truc tiep</h1>
+          <p>Chon class va goc can chup, sau do chup tung anh hoac chup lien tuc de bo sung hard cases.</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn primary" id="startCameraBtn" type="button">Bat webcam</button>
+          <button class="btn" id="stopCameraBtn" type="button" disabled>Tat webcam</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <article class="camera-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Camera live</h2>
+              <p id="cameraNote">Webcam se hien sau khi ban bam Bat webcam.</p>
+            </div>
+            <span class="state-pill idle" id="cameraState">Idle</span>
+          </div>
+
+          <div class="video-shell">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <canvas id="captureCanvas" aria-hidden="true"></canvas>
+            <div class="placeholder" id="placeholder">
+              <strong>San sang chup du lieu</strong>
+              <span>Dat vat the trong khung hinh, giu ro net, thay doi goc va khoang cach.</span>
+            </div>
+          </div>
+
+          <div class="capture-actions">
+            <button class="btn primary" id="captureBtn" type="button" disabled>Chup 1 anh</button>
+            <button class="btn success" id="autoCaptureBtn" type="button" disabled>Bat chup lien tuc</button>
+            <button class="btn danger" id="stopAutoBtn" type="button" disabled>Dung chup</button>
+          </div>
+        </article>
+
+        <aside class="control-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Cau hinh anh</h2>
+              <p>Ten class va goc se duoc dung de tao thu muc luu anh.</p>
+            </div>
+          </div>
+
+          <form class="form-grid" id="captureForm">
+            <label>
+              <span>Class</span>
+              <select id="classSelect">
+                <option value="phone">phone</option>
+                <option value="earphone">earphone</option>
+                <option value="headphones">headphones</option>
+                <option value="smartwatch">smartwatch</option>
+                <option value="book">book</option>
+                <option value="laptop">laptop</option>
+                <option value="extra_person">extra_person</option>
+                <option value="student">student</option>
+                <option value="normal">normal_no_violation</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Goc / tinh huong</span>
+              <select id="angleSelect">
+                <option value="front">front</option>
+                <option value="left">left</option>
+                <option value="right">right</option>
+                <option value="looking_down">looking_down</option>
+                <option value="back_turned">back_turned</option>
+                <option value="near_camera">near_camera</option>
+                <option value="far_camera">far_camera</option>
+                <option value="on_desk">on_desk</option>
+                <option value="in_hand">in_hand</option>
+                <option value="near_ear">near_ear</option>
+                <option value="partial_occlusion">partial_occlusion</option>
+                <option value="low_light">low_light</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Interval chup lien tuc</span>
+              <input id="intervalInput" type="number" min="300" step="100" value="1000" />
+            </label>
+
+            <label>
+              <span>Chat luong JPEG</span>
+              <input id="qualityInput" type="number" min="50" max="95" step="5" value="88" />
+            </label>
+
+            <label class="wide">
+              <span>Ghi chu</span>
+              <input id="noteInput" type="text" placeholder="VD: cam tay trai, quay nghieng 45 do" />
+            </label>
+          </form>
+
+          <div class="tips">
+            <strong>Checklist nen chup</strong>
+            <p>Moi class nen co anh xa/gan, trai/phai, che mot phan, anh mo nhe, anh sang manh/yeu va background phong thi that.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="stats-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Thong ke da chup</h2>
+              <p>Du lieu luu tai <code>collected_camera_dataset/images</code>.</p>
+            </div>
+            <button class="btn" id="refreshStatsBtn" type="button">Lam moi</button>
+          </div>
+          <div class="stats-table" id="statsTable"></div>
+        </article>
+
+        <article class="preview-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Anh vua chup</h2>
+              <p>Su dung de kiem tra nhanh do net va goc chup.</p>
+            </div>
+            <strong id="savedCount">0 anh</strong>
+          </div>
+          <div class="preview-grid" id="previewGrid">
+            <div class="empty-state">Chua chup anh nao.</div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

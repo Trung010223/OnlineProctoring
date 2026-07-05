@@ -1,0 +1,46 @@
+# Python/cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.matplotlib/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local/editor files
+.vscode/
+.idea/
+*.log
+*.tmp
+
+# Datasets and generated training data
+Data/
+Data2/
+data/
+dataset/
+datasets/
+Data_ready_train_balanced/
+Data_ready_train_plus_data2/
+cleaned_dataset/
+
+# Training outputs, reports, model weights
+runs/
+reports/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Ebook/report artifacts excluded by request
+ebook/
+*.pdf
+
+# Runtime dashboard captures
+dashboard/evidence/
+dashboard/server_stdout.log
+dashboard/server_stderr.log
