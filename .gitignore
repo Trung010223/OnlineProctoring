@@ -28,13 +28,20 @@ Data_ready_train_balanced/
 Data_ready_train_plus_data2/
 cleaned_dataset/
 
-# Training outputs, reports, model weights
+# Training outputs and model weights
 runs/
-reports/
 *.pt
 *.pth
 *.onnx
 *.engine
+
+# Generated reports: track only lightweight chart images.
+reports/**
+!reports/
+!reports/**/
+!reports/**/*.png
+!reports/**/*.jpg
+!reports/**/*.jpeg
 
 # Ebook/report artifacts excluded by request
 ebook/
